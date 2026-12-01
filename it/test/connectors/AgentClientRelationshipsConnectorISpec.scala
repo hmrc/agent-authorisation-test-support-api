@@ -31,7 +31,7 @@ class AgentClientRelationshipsConnectorISpec extends BaseISpec with ACRStubs wit
   val itsaInvitation: Invitation = Invitation(
     invitationIdITSA,
     arn,
-    "personal",
+    Some("personal"),
     mtdItId,
     identifierITSA,
     serviceITSA,
@@ -45,7 +45,7 @@ class AgentClientRelationshipsConnectorISpec extends BaseISpec with ACRStubs wit
   val vatInvitation: Invitation = Invitation(
     invitationIdVAT,
     arn,
-    "business",
+    Some("business"),
     validVrn,
     identifierVAT,
     serviceVAT,

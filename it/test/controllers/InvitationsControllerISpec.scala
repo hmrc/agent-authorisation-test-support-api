@@ -16,6 +16,7 @@
 
 package controllers
 
+import play.api.libs.json.{JsNull, Json}
 import play.api.mvc.AnyContentAsEmpty
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
@@ -377,6 +378,20 @@ class InvitationsControllerISpec extends BaseISpec with ACRStubs with AgentsExte
     }
 
     "a V3 regime" should {
+      Seq("omitted" -> Json.obj(), "null" -> Json.obj("clientType" -> JsNull)).foreach {
+        case (clientTypeShape, clientTypeField) =>
+          s"return 204 when the Income Record Viewer invitation client type is $clientTypeShape" in {
+            givenNinoUserAuthenticatedInStubs(irvNino, "IRVClient")
+            val invitationId = "B123456789012"
+            val invitation =
+              invitationJson(invitationId, "Pending", "PERSONAL-INCOME-RECORD", irvNino, "ni", "personal")
+            givenInvitationExists(invitationId, (invitation - "clientType") ++ clientTypeField)
+            givenAcceptInvitation(invitationId, 204)
+
+            status(controller.acceptInvitation(invitationId)(fakeRequest)) shouldBe 204
+          }
+      }
+
       v3Regimes.foreach { regime =>
         s"return 204 when accepting a pending ${regime.name} invitation" in {
           regime.prepareClient()

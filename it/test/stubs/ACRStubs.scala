@@ -18,7 +18,7 @@ package stubs
 
 import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
-import play.api.libs.json.{JsValue, Json}
+import play.api.libs.json.{JsObject, JsValue, Json}
 import support.WireMockSupport
 
 trait ACRStubs {
@@ -32,7 +32,7 @@ trait ACRStubs {
     suppliedClientId: String,
     suppliedClientIdType: String,
     clientType: String
-  ): JsValue =
+  ): JsObject =
     Json.obj(
       "invitationId"         -> invitationId,
       "arn"                  -> arn.value,
@@ -86,7 +86,7 @@ trait ACRStubs {
       invitationJson(invitationId, status, service, suppliedClientId, suppliedClientIdType, clientType)
     )
 
-  private def givenInvitationExists(invitationId: String, invitationJson: JsValue): StubMapping =
+  def givenInvitationExists(invitationId: String, invitationJson: JsValue): StubMapping =
     stubFor(
       get(urlEqualTo(s"/test-only/invitation/$invitationId"))
         .willReturn(
