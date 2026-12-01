@@ -22,7 +22,7 @@ import uk.gov.hmrc.agentauthorisation.models.Arn
 case class Invitation(
   invitationId: String,
   arn: Arn,
-  clientType: String,
+  clientType: Option[String],
   suppliedClientId: String,
   suppliedClientIdType: String,
   service: String,
