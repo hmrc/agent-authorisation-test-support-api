@@ -3,13 +3,13 @@ import sbt.*
 
 object AppDependencies {
 
-  private val bootstrapVersion: String = "10.7.0"
+  private val bootstrapVersion: String = "10.10.0"
   private val playVersion: String = "play-30"
 
   val compile: Seq[ModuleID] = Seq(
     ws,
     "uk.gov.hmrc"        %% s"bootstrap-backend-$playVersion" % bootstrapVersion,
-    "com.typesafe.play"  %% "play-json"                       % "2.10.7",
+    "org.playframework"  %% "play-json"                       % "3.0.6",
     "uk.gov.hmrc"        %% s"domain-$playVersion"            % "11.0.0"
   )
 
